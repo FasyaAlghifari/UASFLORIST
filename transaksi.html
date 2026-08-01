@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Transaksi — Blossom Florist</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand"><h1>🌸 BLOSSOM FLORIST 🌸</h1></div>
+  <div class="tagline">"Menyediakan Bunga Segar dan Buket Cantik untuk Momen Spesial Anda"</div>
+</header>
+<div class="marquee-wrap">
+  <div class="marquee-track">✨ PROMO UTS: DISKON 15% untuk semua jenis Buket Mawar Wisuda! Hubungi kami segera! ✨ &nbsp;&nbsp;&nbsp; 🌸 Fresh Flower Everyday 🌸 &nbsp;&nbsp;&nbsp; ✨ PROMO UTS: DISKON 15% untuk semua jenis Buket Mawar Wisuda! Hubungi kami segera! ✨</div>
+</div>
+
+<nav class="tab-nav">
+  <a class="tab-btn" href="index.html">🌷 Katalog Produk</a>
+  <a class="tab-btn active" href="transaksi.html">🧾 Form Transaksi</a>
+  <a class="tab-btn" href="tentang.html">🌱 Tentang Kami</a>
+  <a class="tab-btn" href="kontak.html">💐 Profil Mahasiswa</a>
+</nav>
+
+<main>
+  <div class="page-title-wrap"><h2 class="page-title">Form Pemesanan</h2></div>
+
+  <div class="comic-box form-wrap">
+    <form id="orderForm">
+      <div class="form-grid">
+        <fieldset>
+          <legend>Data Pembeli</legend>
+          <div class="field-row">
+            <label for="f_nama">Nama Lengkap Pembeli</label>
+            <input type="text" id="f_nama" required placeholder="Masukkan nama Anda">
+          </div>
+          <div class="field-row">
+            <label for="f_hp">Nomor WhatsApp / HP</label>
+            <input type="tel" id="f_hp" required placeholder="Contoh: 0812345678">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Detail Pesanan</legend>
+          <div class="field-row">
+            <label for="f_produk">Pilih Produk</label>
+            <select id="f_produk"></select>
+          </div>
+          <div class="field-row">
+            <label for="f_ukuran">Ukuran Buket</label>
+            <select id="f_ukuran">
+              <option value="0" data-label="Small">Small (5 Tangkai)</option>
+              <option value="50000" data-label="Medium" selected>Medium (10 Tangkai) [+Rp 50.000]</option>
+              <option value="150000" data-label="Large">Large (20 Tangkai) [+Rp 150.000]</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <label for="f_jumlah">Jumlah</label>
+            <input type="number" id="f_jumlah" value="1" min="1">
+          </div>
+          <div class="field-row">
+            <label for="f_tanggal">Tanggal Pengiriman / Ambil</label>
+            <input type="date" id="f_tanggal" required>
+          </div>
+          <div class="field-row">
+            <label for="f_alamat">Alamat Tujuan Pengiriman</label>
+            <textarea id="f_alamat" rows="3" placeholder="Tulis alamat lengkap penerima..."></textarea>
+          </div>
+          <div class="field-row">
+            <label for="f_ucapan">Isi Kartu Ucapan Custom</label>
+            <textarea id="f_ucapan" rows="2" placeholder="Contoh: Happy Graduation, My Dear!"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Metode Pembayaran</legend>
+          <label class="radio-opt"><input type="radio" name="payment" value="QRIS Otomatis" checked> QRIS Otomatis</label>
+          <label class="radio-opt"><input type="radio" name="payment" value="Transfer Bank (BCA/Mandiri)"> Transfer Bank (BCA / Mandiri)</label>
+          <label class="radio-opt"><input type="radio" name="payment" value="Bayar di Toko / COD"> Bayar di Toko / COD</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Layanan Tambahan</legend>
+          <label class="check-opt"><input type="checkbox" id="add_paperbag" value="10000"> Paper Bag Premium (+Rp 10.000)</label>
+          <label class="check-opt"><input type="checkbox" id="add_coklat" value="25000"> Tambah Cokelat Batangan (+Rp 25.000)</label>
+        </fieldset>
+
+        <div class="modal-total">Total Harga: <span id="liveTotal">Rp 0</span></div>
+
+        <div style="text-align:center;">
+          <button type="submit" class="comic-btn buy" style="max-width:320px; margin:0 auto;">🖋️ Kirim & Proses Pesanan</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</main>
+
+<footer>Copyright &copy; 2026 - UTS KATI M. Fasya Alghifari. All Rights Reserved.</footer>
+
+<!-- RECEIPT MODAL -->
+<div class="modal-overlay" id="receiptModalOverlay">
+  <div class="modal-box" id="receiptModal">
+    <button class="modal-close no-print" onclick="closeModal('receiptModalOverlay')">✕</button>
+    <div id="receiptBody"></div>
+    <div class="no-print" style="text-align:center; margin-top:16px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <button class="comic-btn buy" onclick="window.print()">🖨️ Cetak / Simpan PDF Struk</button>
+      <a class="comic-btn pink" href="index.html">🌷 Kembali ke Katalog</a>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  initTransaksiForm();
+</script>
+</body>
+</html>
